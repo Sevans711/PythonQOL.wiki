@@ -49,7 +49,7 @@ pqol.savefig("text placement") #optional.
 To check visually which spot on the plot is "emptiest", use the `pqol.locs_visual()` function. This function labels boxes according to their "badness" (as used by `pqol.text()` and `pqol.legend()`). The values (_N=\_\__) in the lower corner of each box represent the number of data points in that box. This overlap is what determines "badness" (in ascending order, i.e. low badness means low overlap). You can also adjust the grid size via the `gridsize` optional parameter, in this function (and also in `pqol.text()` and `pqol.legend()`, to adjust the search for the "emptiest" spot to be on that grid). By default at time of writing, `gridsize=(4,3)`, for 4 rows and 3 columns.
 
 <img src="https://user-images.githubusercontent.com/47793072/82258364-beacee80-9927-11ea-9274-b2413d3d9619.png" width="300"/>
-<img src="https://user-images.githubusercontent.com/47793072/82258363-be145800-9927-11ea-9b55-decef8cdb9c6.png" width="300"/>
+<img src="https://user-images.githubusercontent.com/47793072/82259582-d7b69f00-9929-11ea-90f3-3c1ed1503129.png" width="300"/>
 
 ```python
 x = np.arange(-5, 4, 0.7)
