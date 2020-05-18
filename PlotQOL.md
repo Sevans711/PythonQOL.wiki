@@ -6,7 +6,7 @@ PlotQOL assists in use of matplotlib.pyplot. The goal of this code is to turn in
 
 ## Examples (from Home page, detailed further here):
 ### Finding the "emptiest" spot on the plot and putting a textbox there
-
+![text placement](https://user-images.githubusercontent.com/47793072/82249239-6ff75880-9917-11ea-86b4-60e423b56df0.png)
 
 creating a nice colorbar to go with your imshow() plot.
 creating a well-labeled colorbar for discrete data.
