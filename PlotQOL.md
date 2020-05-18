@@ -65,6 +65,23 @@ plt.show()
 
 
 ### Creating a well-labeled colorbar for discrete data.
+In its most basic form, this is accomplished by:  
+```python
+pqol.discrete_imshow(x)      #this does the plotting as if x is discrete image data.
+pqol.colorbar(discrete=True) #if you want a colorbar also, run this line.
+```
+
+For example, see image and code below.
+
+<img src="https://user-images.githubusercontent.com/47793072/82256377-3bd66480-9924-11ea-9c51-41fa4c751993.png" width="300"/>
+
+```python
+image_data = np.array([[0,2,4],[6,4,-4],[-6,-2,0]])
+pqol.discrete_imshow(image_data, step=2, base_cmap='Dark2')
+pqol.colorbar(discrete=True)
+plt.show()
+```
+
 
 plotting a vertical line and labeling it with text.
 saving your plot without worrying about overwriting an existing file.
