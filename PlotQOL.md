@@ -127,7 +127,7 @@ plt.show()
 
 
 
-## TODO: remaining examples:
+## TODO: remaining examples. To clarify, the functions to easily complete all of these examples already exists within PlotQOL.py. They just have not been added to this wiki page yet.
 plotting a vertical line and labeling it with text.
 saving your plot without worrying about overwriting an existing file.
 setting ylim based on custom-picked xlim and the data shown in the plot.
