@@ -1,2 +1,4 @@
-- Test
-- Test2
+- [Home](https://github.com/Sevans711/PythonQOL/wiki)
+- PlotQOL
+- FileQOL
+- CodeQOL
