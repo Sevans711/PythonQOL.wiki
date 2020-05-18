@@ -1,4 +1,4 @@
 - [Home](https://github.com/Sevans711/PythonQOL/wiki)
-- PlotQOL
+- [PlotQOL](https://github.com/Sevans711/PythonQOL/wiki/PlotQOL)
 - FileQOL
 - CodeQOL
