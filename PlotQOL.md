@@ -48,7 +48,8 @@ pqol.colorbar()
 
 For comparison, below are images showing matplotlib's default colorbar and PlotQOL's default colorbar.
 
-![imshow colorbar default](https://user-images.githubusercontent.com/47793072/82252454-05491b80-991d-11ea-92f9-c54132d3fa16.png) ![imshow colorbar pqol](https://user-images.githubusercontent.com/47793072/82252455-05491b80-991d-11ea-97f4-b04aa9d7dce6.png)
+<img src="https://user-images.githubusercontent.com/47793072/82252454-05491b80-991d-11ea-92f9-c54132d3fa16.png" width="300"/>
+<img src="https://user-images.githubusercontent.com/47793072/82252455-05491b80-991d-11ea-97f4-b04aa9d7dce6.png" width="300"/>
 
 ```python
 plt.imshow((np.arange(64).reshape(8,8) - 32)**2)
