@@ -1,10 +1,10 @@
 # PlotQOL
 On this page are further details and examples of how to use PlotQOL to make nice things!
 
-## Purpose:
+### Purpose:
 PlotQOL assists in use of matplotlib.pyplot. The goal of this code is to turn intuitively simple tasks into simple, well-documented, single-function calls that do something sensible by default, and can be customized via optional parameters.
 
-## Examples:
+# Examples:
 These examples are listed in order of the home page. _(TODO: add examples navigation within this wiki page)_  
 The following imports are used to run these examples:
 ```python
@@ -14,7 +14,13 @@ import PlotQOL as pqol
 ```
 
 
-### Finding the "emptiest" spot on the plot and putting a textbox there:
+
+
+
+
+
+
+## Finding the "emptiest" spot on the plot and putting a textbox there:
 In its most basic form, this is accomplished by:  
 ```python
 pqol.text("Hello, World!") #places textbox with "Hello, World!" on plot, at "emptiest" spot.
@@ -39,8 +45,38 @@ pqol.savefig("text placement") #optional.
 #    or mess with plt.savefig() until you save it how you want it.
 ```
 
+### Choosing "badness" by visual inspection
+To check visually which spot on the plot is "emptiest", use the `pqol.locs_visual()` function. This function labels boxes according to their "badness" (as used by `pqol.text()` and `pqol.legend()`). The values (_N=\_\__) in the lower corner of each box represent the number of data points in that box. This overlap is what determines "badness" (in ascending order, i.e. low badness means low overlap). You can also adjust the grid size via the `gridsize` optional parameter, in this function (and also in `pqol.text()` and `pqol.legend()`, to adjust the search for the "emptiest" spot to be on that grid). By default at time of writing, `gridsize=(4,3)`, for 4 rows and 3 columns.
 
-### Creating a nice colorbar to go with your imshow() plot.
+<img src="https://user-images.githubusercontent.com/47793072/82258364-beacee80-9927-11ea-9274-b2413d3d9619.png" width="300"/>
+<img src="https://user-images.githubusercontent.com/47793072/82258363-be145800-9927-11ea-9b55-decef8cdb9c6.png" width="300"/>
+
+```python
+x = np.arange(-5, 4, 0.7)
+plotstyle = dict(markersize=20, fillstyle='none') #just for style
+plt.plot(x,       x**2     , marker='^', **plotstyle) #plot, with style
+plt.plot(x, 8*(1+np.cos(x)), marker='o', **plotstyle) #plot, with style
+plt.title("Gridsize=(4,3) (default 5/18/20)") #default at time of writing
+pqol.locs_visual()
+plt.show()
+
+x = np.arange(-5, 4, 0.7)
+plotstyle = dict(markersize=20, fillstyle='none') #just for style
+plt.plot(x,       x**2     , marker='^', **plotstyle) #plot, with style
+plt.plot(x, 8*(1+np.cos(x)), marker='o', **plotstyle) #plot, with style
+plt.title("Gridsize=(5,2)")
+pqol.locs_visual(gridsize=(5,2))
+plt.show()
+```
+
+
+
+
+
+
+
+
+## Creating a nice colorbar to go with your imshow() plot.
 In its most basic form, this is accomplished by:  
 ```python
 pqol.colorbar()
@@ -64,7 +100,10 @@ plt.show()
 ```
 
 
-### Creating a well-labeled colorbar for discrete data.
+
+
+
+## Creating a well-labeled colorbar for discrete data.
 In its most basic form, this is accomplished by:  
 ```python
 pqol.discrete_imshow(x)      #this does the plotting as if x is discrete image data.
@@ -83,7 +122,12 @@ plt.show()
 ```
 
 
-### TODO: remaining examples:
+
+
+
+
+
+## TODO: remaining examples:
 plotting a vertical line and labeling it with text.
 saving your plot without worrying about overwriting an existing file.
 setting ylim based on custom-picked xlim and the data shown in the plot.
