@@ -83,6 +83,7 @@ plt.show()
 ```
 
 
+### TODO: remaining examples:
 plotting a vertical line and labeling it with text.
 saving your plot without worrying about overwriting an existing file.
 setting ylim based on custom-picked xlim and the data shown in the plot.
