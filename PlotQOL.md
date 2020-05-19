@@ -64,8 +64,8 @@ x = np.arange(-5, 4, 0.7)
 plotstyle = dict(markersize=20, fillstyle='none') #just for style
 plt.plot(x,       x**2     , marker='^', **plotstyle) #plot, with style
 plt.plot(x, 8*(1+np.cos(x)), marker='o', **plotstyle) #plot, with style
-plt.title("Gridsize=(5,2)")
-pqol.locs_visual(gridsize=(5,2))
+plt.title("Gridsize=(6,2)")
+pqol.locs_visual(gridsize=(6,2))
 plt.show()
 ```
 
