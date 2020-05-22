@@ -1,6 +1,6 @@
 # Welcome to the PythonQOL wiki!
 
-To get started with downloading & using the code, check out the README.
+To get started with downloading & using the code, check out the [README](https://github.com/Sevans711/PythonQOL/blob/master/README.md) and/or the [PythonQOL repository homepage](https://github.com/Sevans711/PythonQOL).
 
 PythonQOL is intended to tackle the many small and tedious things that can frequently slow you down while coding in Python, and provide simple calls for things the computer "should just know how to do!"
 
