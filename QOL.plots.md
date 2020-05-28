@@ -1,8 +1,8 @@
-# PlotQOL
-On this page are further details and examples of how to use PlotQOL to make nice things!
+# QOL.plots
+On this page are further details and examples of how to use QOL.plots to make nice things!
 
 ### Purpose:
-PlotQOL assists in use of matplotlib.pyplot. The goal of this code is to turn intuitively simple tasks into simple, well-documented, single-function calls that do something sensible by default, and can be customized via optional parameters.
+QOL.plots assists in use of matplotlib.pyplot. The goal of this code is to turn intuitively simple tasks into simple, well-documented, single-function calls that do something sensible by default, and can be customized via optional parameters.
 
 # Examples:
 These examples are listed in order of the home page. _(TODO: add examples navigation within this wiki page)_  
@@ -10,7 +10,7 @@ The following imports are used to run these examples:
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
-import PlotQOL as pqol
+import QOL.plots as pqol
 ```
 
 
@@ -34,7 +34,7 @@ x = np.arange(-5, 4, 0.7)
 plotstyle = dict(markersize=20, fillstyle='none') #just for style
 plt.plot(x,       x**2     , marker='^', **plotstyle) #plot, with style
 plt.plot(x, 8*(1+np.cos(x)), marker='o', **plotstyle) #plot, with style
-pqol.text("best spot", badness=0) #PlotQOL does work here and below.
+pqol.text("best spot", badness=0) #QOL.plots does work here and below.
 pqol.text("next-best", badness=1, color="blue", bbox=None)
 pqol.text("3rd-best", badness=2, bbox=dict(facecolor='purple', alpha=0.3))
 pqol.text("4th-best", badness=3)
@@ -82,7 +82,7 @@ In its most basic form, this is accomplished by:
 pqol.colorbar()
 ```
 
-For comparison, below are images showing matplotlib's default colorbar and PlotQOL's default colorbar.
+For comparison, below are images showing matplotlib's default colorbar and QOL.plots's default colorbar.
 
 <img src="https://user-images.githubusercontent.com/47793072/82252454-05491b80-991d-11ea-92f9-c54132d3fa16.png" width="300"/>
 <img src="https://user-images.githubusercontent.com/47793072/82252455-05491b80-991d-11ea-97f4-b04aa9d7dce6.png" width="300"/>
@@ -127,7 +127,7 @@ plt.show()
 
 
 
-## TODO: remaining examples. To clarify, the functions to easily complete all of these examples already exists within PlotQOL.py. They just have not been added to this wiki page yet.
+## TODO: remaining examples. To clarify, the functions to easily complete all of these examples already exists within QOL/plots.py. They just have not been added to this wiki page yet.
 plotting a vertical line and labeling it with text.
 saving your plot without worrying about overwriting an existing file.
 setting ylim based on custom-picked xlim and the data shown in the plot.
