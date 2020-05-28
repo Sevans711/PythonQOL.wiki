@@ -2,9 +2,9 @@
 On this page are examples of how QOL.plots can help you deal with colors & colorbars:
 - Create a nice colorbar (default)
 - Create a well-labeled colorbar for discrete data
-- Show all available colormap options
 - Create a discrete colormap
 - Determine the Nth color (e.g. in default plot color cycle)
+- Show all available colormap options
 
 Before running any of the following examples, make sure to do:
 ```python
@@ -13,7 +13,18 @@ import numpy as np
 import QOL.plots as pqol
 ```
 
-## Creating a nice colorbar
+
+
+
+
+
+
+
+
+
+
+
+## Create a nice colorbar
 In its most basic form, this is accomplished by:  
 ```python
 pqol.colorbar()
@@ -38,7 +49,17 @@ pqol.colorbar() #Note it is pqol.colorbar(), not plt.colorbar().
 plt.show()
 ```
 
-## Creating a well-labeled colorbar for discrete data
+
+
+
+
+
+
+
+
+
+
+## Create a well-labeled colorbar for discrete data
 In its most basic form, this is accomplished by:
 ```python
 data = ... #your data goes here
@@ -91,7 +112,28 @@ plt.show()
 
 For further customization consider combining the `pqol.colorbar(discrete=True)` and `pqol.discrete_cmap()` functions.
 
+
+
+
+
+
+
+
+
+
+
+
+## Create a discrete colormap
+At the heart of the `discrete_imshow` and `Nth_color` examples above is the `discrete_cmap` function. Most users will not need to use this function direction, but rather may prefer to call the functions from the previous examples.
+
+In its most basic form, this is accomplished by:
+```python
+pqol.discrete_cmap(N, cmap) #N=number of colors, cmap = colormap object, string, or None
+```
+This will create a discrete colormap with `N` colors, interpolated based on the colormap represented by `cmap`. If `cmap` is `None`, uses the default colormap (`plt.cm.get_cmap(None)`, likely `'viridis'`). If `cmap` is a string, uses matplotlib's colormap represented by that string (see [matplotlib colormaps](https://matplotlib.org/3.1.0/tutorials/colors/colormaps.html), or call `pqol.colormaps()` to print all the default colormaps available).  
+
+
+
 ##TODO: update page with these examples
 - Show all available colormap options
-- Create a discrete colormap
 - Determine the Nth color (e.g. in default plot color cycle)
