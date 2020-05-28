@@ -1,10 +1,16 @@
 # Colors & Colorbars
-On this page are examples of how PlotQOL can help you deal with colors & colorbars:
+On this page are examples of how QOL.plots can help you deal with colors & colorbars:
 - Create a nice colorbar (default)
 - Create a well-labeled colorbar for discrete data
 - Show all available colormap options
 - Create a discrete colormap
 - Determine the Nth color (e.g. in default plot color cycle)
+
+Before running any of the following examples, make sure to do:
+```python
+import matplotlib.pyplot as plt
+import QOL.plots as pqol
+```
 
 ## Creating a nice colorbar
 In its most basic form, this is accomplished by:  
@@ -14,8 +20,10 @@ pqol.colorbar()
 
 For comparison, below are images showing matplotlib's default colorbar and PlotQOL's default colorbar.
 
-<img src="https://user-images.githubusercontent.com/47793072/82252454-05491b80-991d-11ea-92f9-c54132d3fa16.png" width="300"/>
-<img src="https://user-images.githubusercontent.com/47793072/82252455-05491b80-991d-11ea-97f4-b04aa9d7dce6.png" width="300"/>
+<div align="center">
+<img src="https://user-images.githubusercontent.com/47793072/82252454-05491b80-991d-11ea-92f9-c54132d3fa16.png" width=300px/>
+<img src="https://user-images.githubusercontent.com/47793072/83171569-51961780-a0e4-11ea-8d20-600266a76ff0.png" width=300px/>
+</div>
 
 ```python
 plt.imshow((np.arange(64).reshape(8,8) - 32)**2)
@@ -24,7 +32,7 @@ plt.colorbar()
 plt.show()
 
 plt.imshow((np.arange(64).reshape(8,8) - 32)**2)
-plt.title("PlotQOL's Default Colorbar")
+plt.title("PythonQOL's Default Colorbar")
 pqol.colorbar() #Note it is pqol.colorbar(), not plt.colorbar().
 plt.show()
 ```
@@ -38,8 +46,13 @@ pqol.discrete_imshow(data, colorbar=True)
 
 Below are some examples of using `pqol.discrete_imshow`, and matplotlib's imshow for comparison.
 
-<img src="https://user-images.githubusercontent.com/47793072/82252454-05491b80-991d-11ea-92f9-c54132d3fa16.png" width="300"/>
-<img src="https://user-images.githubusercontent.com/47793072/82252455-05491b80-991d-11ea-97f4-b04aa9d7dce6.png" width="300"/>
+<div align="center">
+<img src="https://user-images.githubusercontent.com/47793072/83172250-4d1e2e80-a0e5-11ea-9b78-d17014645b34.png" width=300px/>
+<img src="https://user-images.githubusercontent.com/47793072/83172251-4d1e2e80-a0e5-11ea-9bb1-49a3447f2676.png" width=300px/>
+<br/><br/>
+<img src="https://user-images.githubusercontent.com/47793072/83172247-4d1e2e80-a0e5-11ea-898d-2032f738b073.png" width=300px/>
+<img src="https://user-images.githubusercontent.com/47793072/83172249-4d1e2e80-a0e5-11ea-884d-fae648f8ee3c.png" width=300px/>
+</div>
 
 ```python
 image_data = np.array([[-8,-4],[0,4],[8,12]])
@@ -76,3 +89,8 @@ plt.show()
 ```
 
 For further customization consider combining the `pqol.colorbar(discrete=True)` and `pqol.discrete_cmap()` functions.
+
+##TODO: update page with these examples
+- Show all available colormap options
+- Create a discrete colormap
+- Determine the Nth color (e.g. in default plot color cycle)
