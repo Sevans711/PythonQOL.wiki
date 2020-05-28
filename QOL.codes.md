@@ -1,3 +1,3 @@
-# CodeQOL
+# QOL.codes
 
 TODO: this page....
