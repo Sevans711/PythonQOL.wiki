@@ -9,6 +9,7 @@ On this page are examples of how QOL.plots can help you deal with colors & color
 Before running any of the following examples, make sure to do:
 ```python
 import matplotlib.pyplot as plt
+import numpy as np
 import QOL.plots as pqol
 ```
 
