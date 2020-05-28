@@ -1,3 +1,3 @@
-# FileQOL
+# QOL.files
 
 TODO: this page...
