@@ -1,5 +1,5 @@
-- [PythonQOL Wiki Homepage](https://github.com/Sevans711/PythonQOL/wiki)  
+- [Wiki Home](https://github.com/Sevans711/PythonQOL/wiki)  
 - [QOL.plots](https://github.com/Sevans711/PythonQOL/wiki/QOL.plots)  
-  - [Nice Colorbars](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars)
+  - [Colors & Colorbars](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars)
 - [QOL.files](https://github.com/Sevans711/PythonQOL/wiki/QOL.files)  
 - [QOL.codes](https://github.com/Sevans711/PythonQOL/wiki/QOL.codes)  
