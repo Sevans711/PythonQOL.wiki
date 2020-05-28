@@ -76,51 +76,6 @@ plt.show()
 
 
 
-## Creating a nice colorbar to go with your imshow() plot.
-In its most basic form, this is accomplished by:  
-```python
-pqol.colorbar()
-```
-
-For comparison, below are images showing matplotlib's default colorbar and QOL.plots's default colorbar.
-
-<img src="https://user-images.githubusercontent.com/47793072/82252454-05491b80-991d-11ea-92f9-c54132d3fa16.png" width="300"/>
-<img src="https://user-images.githubusercontent.com/47793072/82252455-05491b80-991d-11ea-97f4-b04aa9d7dce6.png" width="300"/>
-
-```python
-plt.imshow((np.arange(64).reshape(8,8) - 32)**2)
-plt.title("Matplotlib's Default Colorbar")
-plt.colorbar()
-plt.show()
-
-plt.imshow((np.arange(64).reshape(8,8) - 32)**2)
-plt.title("PlotQOL's Default Colorbar")
-pqol.colorbar() #Note it is pqol.colorbar(), not plt.colorbar().
-plt.show()
-```
-
-
-
-
-
-## Creating a well-labeled colorbar for discrete data.
-In its most basic form, this is accomplished by:  
-```python
-pqol.discrete_imshow(x)      #this does the plotting as if x is discrete image data.
-pqol.colorbar(discrete=True) #if you want a colorbar also, run this line.
-```
-
-For example, see image and code below.
-
-<img src="https://user-images.githubusercontent.com/47793072/82256377-3bd66480-9924-11ea-9c51-41fa4c751993.png" width="300"/>
-
-```python
-image_data = np.array([[0,2,4],[6,4,-4],[-6,-2,0]])
-pqol.discrete_imshow(image_data, step=2, base_cmap='Dark2')
-pqol.colorbar(discrete=True)
-plt.show()
-```
-
 
 
 
