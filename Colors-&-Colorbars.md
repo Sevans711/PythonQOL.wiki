@@ -37,7 +37,7 @@ For example, you can use this function to manually choose colors that match the 
 <div align="center">
 <img src="https://user-images.githubusercontent.com/47793072/83663874-3ff6b900-a597-11ea-9fa1-7b0532b61742.png" width=220px/>
 <img src="https://user-images.githubusercontent.com/47793072/83665905-1d19d400-a59a-11ea-9841-e3139740380f.png" width=220px/>
-<img src="https://user-images.githubusercontent.com/47793072/83667280-24da7800-a59c-11ea-8055-b23edbeddfa9.png" width=220px/>
+<img src="https://user-images.githubusercontent.com/47793072/83670608-70435500-a5a1-11ea-9a6e-a6c587bc42c0.png" width=220px/>
 </div>
 
 ```python
@@ -62,10 +62,11 @@ plt.xlim([0,len(data)-1]) #formatting/labelling
 plt.show()
 
 ## Plot with selected color order ##
-title = "Custom color order - evens then odds"
-color_order = [0,2,4,6,8,10, 1,3,5,7,9,11] #this line is new
-for N in range(12):
-    plt.plot(N + data, label=N, color=pqol.Nth_color(color_order[i])) #this line is different from above.
+color_order = [0,0,2,2,4,4,6,6,8,8,10,10] #this line is new
+for i in range(12):
+    linestyle = '-' if (i % 2 ==0) else '--' #dotted every other line.
+    plt.plot(i + data, label=N, linestyle=linestyle,    #this line is different from above
+             color=pqol.Nth_color(color_order[i]))
 plt.ylabel("data + N")    #formatting/labelling
 plt.title(title)          #formatting/labelling
 plt.xlim([0,len(data)-1]) #formatting/labelling
