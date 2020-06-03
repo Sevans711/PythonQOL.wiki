@@ -1,10 +1,12 @@
 # Colors & Colorbars
 On this page are examples of how QOL.plots can help you deal with colors & colorbars:
-- Create a nice colorbar (default)
-- Create a well-labeled colorbar for discrete data
-- Create a discrete colormap
-- Determine the Nth color (e.g. in default plot color cycle)
-- Show all available colormap options
+- [Determine the Nth color](#determine-the-nth-color)
+  - [In default plot color cycle](#nth-color-in-default-plot-color-cycle)
+  - [For a custom plot color cycle](#nth-color-in-custom-color-cycle)
+- [Create a nice colorbar (default)](#create-a-nice-colorbar)
+- [Create a well-labeled colorbar for discrete data](#create-a-well-labeled-colorbar-for-discrete-data)
+- [Create a discrete colormap](#create-a-discrete-colormap)
+- [Show all available colormap options](#show-all-available-colormap-options)
 
 Before running any of the following examples, make sure to do:
 ```python
@@ -25,7 +27,13 @@ import QOL.plots as pqol
 
 
 
-## Determine the Nth color (e.g. in default plot color cycle)
+
+
+
+
+
+## Determine the Nth color
+### Nth color in default plot color cycle
 In its simplest form, this is accomplished by:
 ```python
 pqol.Nth_color(n) #n should equal a nonnegative integer, e.g. n=0, or n=7.
@@ -35,9 +43,9 @@ This returns the Nth color in the default color cycle, which is the thing that d
 For example, you can use this function to manually choose colors that match the default color cycle, or mix it up however you want:
 
 <div align="center">
-<img src="https://user-images.githubusercontent.com/47793072/83663874-3ff6b900-a597-11ea-9fa1-7b0532b61742.png" width=220px/>
-<img src="https://user-images.githubusercontent.com/47793072/83665905-1d19d400-a59a-11ea-9841-e3139740380f.png" width=220px/>
-<img src="https://user-images.githubusercontent.com/47793072/83670608-70435500-a5a1-11ea-9a6e-a6c587bc42c0.png" width=220px/>
+<img src="https://user-images.githubusercontent.com/47793072/83676988-81905f80-a5a9-11ea-8f23-8918e86950d3.png" width=220px/>
+<img src="https://user-images.githubusercontent.com/47793072/83676989-8228f600-a5a9-11ea-8de2-7a0cf8d8147d.png" width=220px/>
+<img src="https://user-images.githubusercontent.com/47793072/83676990-8228f600-a5a9-11ea-8f4c-167cbe94aed3.png" width=220px/>
 </div>
 
 ```python
@@ -46,7 +54,8 @@ data = np.array([0,0,0,0,1,4,-1]) #make some data
 ## Default plot ##
 title = "Default Colors"
 for N in range(12):
-    plt.plot(N + data, label=N)
+    linestyle = '-' if (i % 2 ==0) else '--' #dotted every other line.
+    plt.plot(N + data, label=N, linestyle=linestyle, linewidth=4)
 plt.ylabel("data + N")    #formatting/labelling
 plt.title(title)          #formatting/labelling
 plt.xlim([0,len(data)-1]) #formatting/labelling
@@ -55,23 +64,81 @@ plt.show()
 ## Plot with manually matched colors ##
 title = "Manually match color via Nth_color"
 for N in range(12):
-    plt.plot(N + data, label=N, color=pqol.Nth_color(N)) #this line is different from above.
+    linestyle = '-' if (i % 2 ==0) else '--' #dotted every other line.
+    plt.plot(N + data, label=N, linestyle=linestyle, linewidth=4,
+             color=pqol.Nth_color(N))            #this part is different from above
 plt.ylabel("data + N")    #formatting/labelling
 plt.title(title)          #formatting/labelling
 plt.xlim([0,len(data)-1]) #formatting/labelling
 plt.show()
 
 ## Plot with selected color order ##
+title = "Custom color order"
 color_order = [0,0,2,2,4,4,6,6,8,8,10,10] #this line is new
 for i in range(12):
     linestyle = '-' if (i % 2 ==0) else '--' #dotted every other line.
-    plt.plot(i + data, label=N, linestyle=linestyle,    #this line is different from above
-             color=pqol.Nth_color(color_order[i]))
+    plt.plot(i + data, label=N, linestyle=linestyle, linewidth=4,
+             color=pqol.Nth_color(color_order[i])) #this part is different from above
 plt.ylabel("data + N")    #formatting/labelling
 plt.title(title)          #formatting/labelling
 plt.xlim([0,len(data)-1]) #formatting/labelling
 plt.show()
 ```
+
+
+
+
+- [Back to top](#colors-%26-colorbars)
+
+### Nth color in custom color cycle
+Or, you could use a different color scheme that is not the default:
+
+<div align="center">
+<img src="https://user-images.githubusercontent.com/47793072/83678617-08ded280-a5ac-11ea-8603-db32ead904cf.png" width=300px/>
+<img src="https://user-images.githubusercontent.com/47793072/83678620-08ded280-a5ac-11ea-87ad-a898b8602762.png" width=300px/>
+</div>
+
+```python
+data = np.array([0,0,0,0,1,4,-1]) #make some data
+
+title = "Custom 1"
+cmap       = 'viridis' #colormap string or colormap object
+n_discrete = 8         #number of colors in discrete colormap
+for N in range(12):
+    linestyle = '-' if (N % 2 ==0) else '--' #dotted every other line.
+    plt.plot(N + data, label=N, linestyle=linestyle, linewidth=4,
+             color=pqol.Nth_color(N, cmap, n_discrete))          #here is Nth_color function
+plt.ylabel("data + N")    #formatting/labelling
+plt.title(title)          #formatting/labelling
+plt.xlim([0,len(data)-1]) #formatting/labelling
+plt.show()
+
+title = "Custom 2"
+cmap       = 'plasma' #only differences (1/2) from custom 1 
+n_discrete = 5        #only differences (2/2) from custom 1
+for N in range(12):
+    linestyle = '-' if (N % 2 ==0) else '--' #dotted every other line.
+    plt.plot(N + data, label=N, linestyle=linestyle, linewidth=4,
+             color=pqol.Nth_color(N, cmap, n_discrete))          #here is Nth_color function
+plt.ylabel("data + N")    #formatting/labelling
+plt.title(title)          #formatting/labelling
+plt.xlim([0,len(data)-1]) #formatting/labelling
+plt.show()
+```
+
+#### A quick note about efficiency and pqol.Nth_color():
+Efficiency is generally not a big concern for most users / plots. If you find yourself plotting so many things that efficiency becomes a concern, the rest of this note applies to you. Repeatedly running `pqol.Nth_color(N, cmap, n_discrete)` will create a discrete colormap based on cmap and n_discrete each time the function is called. For better efficiency, use `cmap_d = pqol.discrete_cmap(n_discrete, cmap)` then `pqol.Nth_color(N, cmap_d)`. This ensures the discrete colormap is only created once. (This will probably only have a noticeable effect if plotting hundreds of lines, or more.)
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -114,6 +181,13 @@ plt.show()
 
 
 
+
+
+
+
+
+
+
 ## Create a well-labeled colorbar for discrete data
 In its most basic form, this is accomplished by:
 ```python
@@ -124,8 +198,8 @@ pqol.discrete_imshow(data, colorbar=True)
 Below are some examples of using `pqol.discrete_imshow`, and matplotlib's imshow for comparison.
 
 <div align="center">
-<img src="https://user-images.githubusercontent.com/47793072/83172250-4d1e2e80-a0e5-11ea-9b78-d17014645b34.png" width=300px/>
-<img src="https://user-images.githubusercontent.com/47793072/83172251-4d1e2e80-a0e5-11ea-9bb1-49a3447f2676.png" width=300px/>
+<img src="https://user-images.githubusercontent.com/47793072/83172250-4d1e2e80-a0e5-11ea-9b78-d17014645b34.png" width=250px/>
+<img src="https://user-images.githubusercontent.com/47793072/83172251-4d1e2e80-a0e5-11ea-9bb1-49a3447f2676.png" width=250px/>
 </div>
 
 ```python
@@ -144,8 +218,8 @@ plt.show()
 ```
 
 <div align="center">
-<img src="https://user-images.githubusercontent.com/47793072/83172247-4d1e2e80-a0e5-11ea-898d-2032f738b073.png" width=300px/>
-<img src="https://user-images.githubusercontent.com/47793072/83172249-4d1e2e80-a0e5-11ea-884d-fae648f8ee3c.png" width=300px/>
+<img src="https://user-images.githubusercontent.com/47793072/83172247-4d1e2e80-a0e5-11ea-898d-2032f738b073.png" width=250px/>
+<img src="https://user-images.githubusercontent.com/47793072/83172249-4d1e2e80-a0e5-11ea-884d-fae648f8ee3c.png" width=250px/>
 </div>
 
 ```python
@@ -184,6 +258,9 @@ For further customization consider combining the `pqol.colorbar(discrete=True)` 
 
 
 
+
+
+
 ## Create a discrete colormap
 At the heart of the `discrete_imshow` and `Nth_color` examples above is the `discrete_cmap` function. Most users will not need to use this function direction, but rather may prefer to call the functions from the previous examples.
 
@@ -197,6 +274,18 @@ This will create a discrete colormap with `N` colors, interpolated based on the 
 - If `cmap` is a colormap, uses cmap itself. 
  
 \*See the "Show all available colormap options" example, below.
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Show all available colormap options
 Matplotlib has many default colormap options, but no default way to view all the options available, as far as I know. In the documentation there is [a page with an image containing all the default colormaps](https://matplotlib.org/3.1.0/tutorials/colors/colormaps.html), but it can get annoying to go to that page every time you want to check the available options. `QOL/plots` solves this by adapting the example from that page, to let you reproduce the image of all the colormap options.
