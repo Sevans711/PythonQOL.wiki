@@ -34,6 +34,7 @@ import QOL.plots as pqol
 
 ## Determine the Nth color
 ### Nth color in default plot color cycle
+[<div align="right">(or, go back to top)</div>](#colors--colorbars)  
 In its simplest form, this is accomplished by:
 ```python
 pqol.Nth_color(n) #n should equal a nonnegative integer, e.g. n=0, or n=7.
@@ -88,9 +89,11 @@ plt.show()
 
 
 
-- [Back to top](#colors-%26-colorbars)
+
+
 
 ### Nth color in custom color cycle
+[<div align="right">(or, go back to top)</div>](#colors--colorbars)  
 Or, you could use a different color scheme that is not the default:
 
 <div align="center">
@@ -145,8 +148,8 @@ Efficiency is generally not a big concern for most users / plots. If you find yo
 
 
 
-
 ## Create a nice colorbar
+[<div align="right">(or, go back to top)</div>](#colors--colorbars)  
 In its most basic form, this is accomplished by:  
 ```python
 pqol.colorbar()
@@ -189,6 +192,7 @@ plt.show()
 
 
 ## Create a well-labeled colorbar for discrete data
+[<div align="right">(or, go back to top)</div>](#colors--colorbars)  
 In its most basic form, this is accomplished by:
 ```python
 data = ... #your data goes here
@@ -262,6 +266,7 @@ For further customization consider combining the `pqol.colorbar(discrete=True)` 
 
 
 ## Create a discrete colormap
+[<div align="right">(or, go back to top)</div>](#colors--colorbars)  
 At the heart of the `discrete_imshow` and `Nth_color` examples above is the `discrete_cmap` function. Most users will not need to use this function direction, but rather may prefer to call the functions from the previous examples.
 
 In its most basic form, creating a discrete colormap is accomplished by:
@@ -288,6 +293,7 @@ This will create a discrete colormap with `N` colors, interpolated based on the 
 
 
 ## Show all available colormap options
+[<div align="right">(or, go back to top)</div>](#colors--colorbars)  
 Matplotlib has many default colormap options, but no default way to view all the options available, as far as I know. In the documentation there is [a page with an image containing all the default colormaps](https://matplotlib.org/3.1.0/tutorials/colors/colormaps.html), but it can get annoying to go to that page every time you want to check the available options. `QOL/plots` solves this by adapting the example from that page, to let you reproduce the image of all the colormap options.
 
 In its simplest form, showing all available colormap options is accomplished by:
@@ -297,7 +303,3 @@ pqol.colormaps()
 This will print all the default colormaps available, as per the example in matplotlib's online documentation.
 
 For more advanced usage, you may enter any keywords that are accepted by `plt.imshow`. For example, to see what all the colormaps look like when mostly transparent, you could do `pqol.colormaps(alpha=0.3)`
-
-
-##TODO: update page with these examples
-- Determine the Nth color (e.g. in default plot color cycle)
