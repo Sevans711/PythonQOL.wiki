@@ -24,6 +24,60 @@ import QOL.plots as pqol
 
 
 
+
+## Determine the Nth color (e.g. in default plot color cycle)
+In its simplest form, this is accomplished by:
+```python
+pqol.Nth_color(n) #n should equal a nonnegative integer, e.g. n=0, or n=7.
+```
+This returns the Nth color in the default color cycle, which is the thing that determines colors when you plot multiple datasets on the same image.
+
+For example, you can use this function to manually choose colors that match the default color cycle, or mix it up however you want:
+
+<div align="center">
+<img src="https://user-images.githubusercontent.com/47793072/83663874-3ff6b900-a597-11ea-9fa1-7b0532b61742.png" width=220px/>
+<img src="https://user-images.githubusercontent.com/47793072/83665905-1d19d400-a59a-11ea-9841-e3139740380f.png" width=220px/>
+<img src="https://user-images.githubusercontent.com/47793072/83667280-24da7800-a59c-11ea-8055-b23edbeddfa9.png" width=220px/>
+</div>
+
+```python
+data = np.array([0,0,0,0,1,4,-1]) #make some data
+
+## Default plot ##
+title = "Default Colors"
+for N in range(12):
+    plt.plot(N + data, label=N)
+plt.ylabel("data + N")    #formatting/labelling
+plt.title(title)          #formatting/labelling
+plt.xlim([0,len(data)-1]) #formatting/labelling
+plt.show()
+
+## Plot with manually matched colors ##
+title = "Manually match color via Nth_color"
+for N in range(12):
+    plt.plot(N + data, label=N, color=pqol.Nth_color(N)) #this line is different from above.
+plt.ylabel("data + N")    #formatting/labelling
+plt.title(title)          #formatting/labelling
+plt.xlim([0,len(data)-1]) #formatting/labelling
+plt.show()
+
+## Plot with selected color order ##
+title = "Custom color order - evens then odds"
+color_order = [0,2,4,6,8,10, 1,3,5,7,9,11] #this line is new
+for N in range(12):
+    plt.plot(N + data, label=N, color=pqol.Nth_color(color_order[i])) #this line is different from above.
+plt.ylabel("data + N")    #formatting/labelling
+plt.title(title)          #formatting/labelling
+plt.xlim([0,len(data)-1]) #formatting/labelling
+plt.show()
+```
+
+
+
+
+
+
+
 ## Create a nice colorbar
 In its most basic form, this is accomplished by:  
 ```python
