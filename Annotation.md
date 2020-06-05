@@ -1,5 +1,6 @@
 # Annotation
 On this page are examples of how QOL.plots can help you annotate plots:
+- [Create a horizontal or vertical line and label it with text](#create-a-horizontal-or-vertical-line-and-label-it-with-text)
 - Find the "least bad" spot on a plot for annotation, and...
   - [...put a textbox there](#find-the-emptiest-spot-on-the-plot-and-put-a-textbox-there)
   - ...put a legend there _(TODO: this example)_
@@ -27,9 +28,61 @@ import QOL.plots as pqol
 
 
 
+## Create a horizontal or vertical line and label it with text:
+[<div align="right">(or, go back to top)</div>](#annotation)
+In its simplest form, this is accomplished by:
+```python
+pqol.hline(y0, "hello") #line at y=y0 [data coords] labeled "hello"
+   #or
+pqol.vline(x0, "oh hi") #line at x=x0 [data coords] labeled "oh hi"
+```
+
+For more complicated usage, see the images and description below.
+
+<div align="center">
+<img src="https://user-images.githubusercontent.com/47793072/83918060-f7313280-a745-11ea-82c0-959e2cd94101.png" width=300px>
+<img src="https://user-images.githubusercontent.com/47793072/83918062-f7c9c900-a745-11ea-8411-dceda812d560.png" width=300px>
+</div>
+
+```python
+## Labeled hline, with a black vline for reference ##
+plt.plot(range(10)) #initial plot
+pqol.hline(3, "hello, world!", textloc=7, textspec="data") #hline at y=3, text at x=7.
+                        #textspec = coord system for textloc. it is "axes" by default. 
+pqol.vline(7, color="black") #vline at x=7.
+plt.show()
+
+## Labeled vline
+plt.plot(range(10)) #initial plot
+pqol.vline(3, ">LeftUp")            #default textside and textdirection.
+pqol.vline(3, ">LeftDown",  textdirection='down')     #default textside.
+pqol.vline(3, ">RightUp",   textside='right')    #default textdirection.
+pqol.vline(3, ">RightDown", textside='right', textdirection='down')
+plt.show()
+```
+
+There are many more ways to relatively easily customize text/line placement, text properties, line color/style, and more. For further information see the documentation for `pqol.hline` and `pqol.vline`, e.g. via `help(pqol.hline)` and `help(pqol.vline)`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Find the "emptiest" spot on the plot and put a textbox there:
 [<div align="right">(or, go back to top)</div>](#annotation)
-In its most basic form, this is accomplished by:  
+In its simplest form, this is accomplished by:  
 ```python
 pqol.text("Hello, World!") #places textbox with "Hello, World!" on plot, at "emptiest" spot.
 ```
@@ -54,9 +107,26 @@ pqol.text("Bad spot", badness=10, fontsize=30)
 plt.show()
 ```
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Choose "badness" by visual inspection
 [<div align="right">(or, go back to top)</div>](#annotation)
-In its most basic form, this is accomplished by:
+In its simplest form, this is accomplished by:
 ```python
 pqol.locs_visual()
 ```
@@ -88,5 +158,4 @@ plt.show()
 The values (_N=\_\__) in the lower corner of each box represent the number of data points in that box. This overlap is what determines "badness" (in ascending order, i.e. low badness means low overlap).
 
 You can also adjust the grid size via the `gridsize` optional parameter, in this function (and also in `pqol.text()` and `pqol.legend()`). For example, `pqol.legend(badness=2, gridsize=(6,2))` will put the legend in the box labeled `2` in the "gridsize=(6,2)" image). By default at time of writing, `gridsize=(4,3)`, for 4 rows and 3 columns.
-
 
