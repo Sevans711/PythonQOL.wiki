@@ -1,8 +1,8 @@
 # Colors & Colorbars
 On this page are examples of how QOL.plots can help you deal with colors & colorbars:
-- [Determine the Nth color](#determine-the-nth-color)
-  - [In default plot color cycle](#nth-color-in-default-plot-color-cycle)
-  - [For a custom plot color cycle](#nth-color-in-custom-color-cycle)
+- [Determine the Nth color...](#determine-the-nth-color)
+  - [...in default plot color cycle](#nth-color-in-default-plot-color-cycle)
+  - [...for a custom plot color cycle](#nth-color-in-custom-color-cycle)
 - [Create a nice colorbar (default)](#create-a-nice-colorbar)
 - [Create a well-labeled colorbar for discrete data](#create-a-well-labeled-colorbar-for-discrete-data)
 - [Create a discrete colormap](#create-a-discrete-colormap)
