@@ -6,15 +6,20 @@ PythonQOL is intended to tackle the many small and tedious things that can frequ
 
 ## PythonQOL is split into three parts:
 - **QOL.plots** assists in use of matplotlib.pyplot. The goal of this code is to turn intuitively simple tasks into simple, well-documented, single-function calls that do something sensible by default, and can be customized via optional parameters. Examples include:
-  - finding the "emptiest" spot on the plot and putting a textbox there.
-  - creating a nice colorbar to go with your imshow() plot.
-  - creating a well-labeled colorbar for discrete data.
-  - plotting a vertical line and labeling it with text.
-  - saving your plot without worrying about overwriting an existing file.
-  - setting ylim based on custom-picked xlim and the data shown in the plot.
-  - putting the legend in the "best" spot with more precision than the 3x3 grid matplotlib uses.
-  - telling you the Nth color in the default color cycle used by plt.plot, or another colormap of your choosing.
-  - plotting all variables in a dict() and labeling each plot by keys.
+  - [Colors & Colorbars](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars)
+    - [Determine the Nth color...](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars#determine-the-nth-color)
+      - [...in default plot color cycle](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars#nth-color-in-default-plot-color-cycle)
+      - [...for a custom plot color cycle](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars#nth-color-in-custom-color-cycle)
+    - [Create a nice colorbar (default)](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars#create-a-nice-colorbar)
+    - [Create a well-labeled colorbar for discrete data](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars#create-a-well-labeled-colorbar-for-discrete-data)
+    - [Create a discrete colormap](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars#create-a-discrete-colormap)
+    - [Show all available colormap options](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars#show-all-available-colormap-options)
+  - find the "emptiest" spot on the plot and putting a textbox there.
+  - plot a vertical line and labeling it with text.
+  - save your plot without worrying about overwriting an existing file.
+  - set ylim based on custom-picked xlim and the data shown in the plot.
+  - put the legend in the "best" spot with more precision than the 3x3 grid matplotlib uses.
+  - plot all variables in a dict() and labeling each plot by keys.
 - **QOL.files** assists in storing your data via h5py. The goal of this code is to allow for single-line calls to store and read information, without requiring the user to navigate through tiers of directories. The main quality of life improvements from this code are:
   - a default save-location for your h5 files saved via this module.
   - write data by just choosing a filename (without worrying about folders/paths).
