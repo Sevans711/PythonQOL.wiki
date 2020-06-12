@@ -129,8 +129,19 @@ plt.xlim([0,len(data)-1]) #formatting/labelling
 plt.show()
 ```
 
-#### A quick note about efficiency and pqol.Nth_color():
-Efficiency is generally not a big concern for most users / plots. If you find yourself plotting so many things that efficiency becomes a concern, the rest of this note applies to you. Repeatedly running `pqol.Nth_color(N, cmap, n_discrete)` will create a discrete colormap based on cmap and n_discrete each time the function is called. For better efficiency, use `cmap_d = pqol.discrete_cmap(n_discrete, cmap)` then `pqol.Nth_color(N, cmap_d)`. This ensures the discrete colormap is only created once. (This will probably only have a noticeable effect if plotting hundreds of lines, or more.)
+#### Additional ways to use Nth_color
+You can even pass a list of integers to `Nth_color`, in which case it will return a list of colors. For example, you could rewrite the `for` loop from the last bit of code, to look like:
+```python
+#...
+listN = range(12)
+colors = pqol.Nth_color(listN, cmap, n_discrete) #note this is outside the loop
+for N in listN:
+    linestyle = '-' if (N % 2 ==0) else '--'
+    plt.plot(N + data, label=N, linestyle=linestyle, linewidth=4,
+             color=colors[N])                    #this line is different from before.
+#...
+``` 
+This will produce the same exact output as before. Note that it will be slightly more efficient, too! (If you care about efficiency for plotting: repeatedly running `pqol.Nth_color(N, cmap, n_discrete)` will create a new discrete colormap each time the function is called. Calling the function with a list of integers instead of a single-valued `N` will mean the discrete colormap is created only once. Alternatively, you can use `cm = pqol.discrete_cmap(n_discrete, cmap)` then `pqol.Nth_color(N, cm)` to ensure the colormap is created only once.
 
 
 
