@@ -11,10 +11,7 @@ PythonQOL is intended to tackle the many small and tedious things that can frequ
 Assists in use of matplotlib.pyplot. The goal of this code is to turn intuitively simple tasks into simple, well-documented, single-function calls that do something sensible by default, and can be customized via optional parameters. Examples include:
 - [Annotation:](https://github.com/Sevans711/PythonQOL/wiki/Annotation)
   - [Create a horizontal or vertical line and label it with text](https://github.com/Sevans711/PythonQOL/wiki/Annotation#create-a-horizontal-or-vertical-line-and-label-it-with-text)
-  - Find the "least bad" spot on a plot for annotation, and...
-    - [...put a textbox there](https://github.com/Sevans711/PythonQOL/wiki/Annotation#find-the-emptiest-spot-on-the-plot-and-put-a-textbox-there)
-    - ...put a legend there
-    - [...show visually the "badness" grid for annotation placement](https://github.com/Sevans711/PythonQOL/wiki/Annotation#choose-badness-by-visual-inspection)
+  - [Put a textbox or legend at an empty spot on the plot](https://github.com/Sevans711/PythonQOL/wiki/Annotation#put-a-textbox-or-legend-at-an-empty-spot-on-the-plot)
 - [Colors & Colorbars:](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars)
   - [Determine the Nth color...](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars#determine-the-nth-color)
     - [...in default plot color cycle](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars#nth-color-in-default-plot-color-cycle)
