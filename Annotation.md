@@ -2,6 +2,7 @@
 On this page are examples of how QOL.plots can help you annotate plots:
 - [Create a horizontal or vertical line and label it with text](#create-a-horizontal-or-vertical-line-and-label-it-with-text)
 - [Put a textbox or legend at an empty spot on the plot](#put-a-textbox-or-legend-at-an-empty-spot-on-the-plot)
+- [Draw lines over an image](#draw-lines-over-an-image)
 
 Before running any of the following examples, make sure to do:
 ```python
@@ -154,3 +155,49 @@ More details (for more advanced use of these commands):
 
 
 
+
+
+
+
+## Draw lines over an image:
+[<div align="right">(or, go back to top)</div>](#annotation)
+In its simplest form, this is accomplished by:
+```python
+pqol.line_on_imshow(m=slope, b=y_intercept)
+```
+
+For more complicated usage, see the images and description below.
+
+<div align="center">
+<img src="https://user-images.githubusercontent.com/47793072/89555256-d173e880-d7dd-11ea-814b-e6f196fea8dd.png" width=600px>
+</div>
+
+```python
+## make some data ##
+yy, xx = np.indices((64, 128))/16
+     #makes x & y values corresponding to the indices of a 64x128 grid, divided by 16.
+data   = np.sin(xx+yy)*np.cos(yy) 
+
+## plot the data ##
+extent = [np.min(xx), np.max(xx), np.min(yy), np.max(yy)]
+plt.imshow(data, extent=extent, cmap='terrain', alpha=0.7) #alpha is used here just to make the colors less bright.
+pqol.colorbar()        #makes a nice colorbar. See Colors & Colorbars page of wiki for more details.
+
+## begin to use pqol function: line_on_imshow ##
+pqol.line_on_imshow(1, 0, color='red', ls='-', linewidth=4)
+    #makes a red solid line with slope=1, y_intercept=0.
+pqol.line_on_imshow(**pqol.linecalc([1.5, 7.5], [0.7, 3.7]), color='cyan', ls='--', linewidth=4)
+    #makes a cyan dashed line going through the points (x1,y1)=(1.5,0.7), (x2,y2)=(7.5,3.7)
+
+## note that you could use vline or hline to draw lines as well! Here is an example: ##
+pqol.vline(3*np.pi/2, "x=3$\pi$/2", textparams={'color':'purple', 'fontsize':20, 'weight':'bold'}, \
+           textloc=0.5, textside='right', textdirection='down', color='black', ls='-.', linewidth=4)
+    #makes a vertical line at x=3pi/2, labels it with "x=3$\pi$/2" in purple bold fontsize=20 text,
+    #with the start of the text located halfway up the y-axis, on the right side of the line,
+    #with text going downwards. The line itself is black and dash-dotted. 
+```
+
+Notes:
+- The cyan line is created using `pqol.linecalc()` to determine its slope and y-intercept. `pqol.linecalc(x1x2, y1y2)` takes as inputs the x coordinates of two points and y coordinates of those same two points, and returns `dict(m=slope, b=y_intercept)`.
+- You can plot lines outside of imshow as well. For example, make a `plt.plot()` then plot a line of best fit. That is a bit less difficult than plotting on top of images; you can either figure it out on your own, or use `pqol.plotline(xdata, m, b, xb=0, **pltplotkwargs)`, with `xdata`=x-coordinates of points where you want the line to be plotted, `m`=slope, `b`=y-intercept, `xb`=x-coordinate where y=`b` (for a y-intercept, this is at x=0. Putting `xb`!=0 means `b` is no longer actually the y-intercept).
+- For more info on `pqol.colorbar()` and other color-related `pqol` functions, see [Colors & Colorbars](https://github.com/Sevans711/PythonQOL/wiki/Colors-&-Colorbars)
