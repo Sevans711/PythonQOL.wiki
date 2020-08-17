@@ -61,6 +61,8 @@ plt.show()
 
 There are many more ways to relatively easily customize text/line placement, text properties, line color/style, and more. For further information see the documentation for `pqol.hline` and `pqol.vline`, e.g. via `help(pqol.hline)` and `help(pqol.vline)`.
 
+Known issues: the margin is strange, for text which reads upwards on the right or downwards on the left. For now, the fix is to just edit the margin parameter to around 0.01 for such text, instead of its default of 0.002. I am not sure why it is different, but I may get around to fixing this one day....
+
 
 
 
@@ -142,7 +144,7 @@ More details (for more advanced use of these commands):
   - If you want to edit the parameters, you can do so by inputting optional keyword arguments to functions. Examine the documentation (docstrings) of the relevant functions to learn how to do this.
 - In its current implementation, `pqol.text` may still lead to overlap between outlines of objects. This is mainly because `plt.gca().transData.inverted().transform( obj.get_window_extent(renderer=plt.gcf().canvas.get_renderer() )`, for `obj` being text or legend, gives an imprecise box which does not actually align with the textbox or legend outline, but is "close enough" to be worth using. (If you know a better way to learn the size of a text or legend object, please contact me and I will try to get it implemented!)
   - To view the box which is actually being used to calculate overlap, you can do, for example, `t=pqol.text('text')` `pqol.draw_bbox(pqol.bbox_corners(t, output='data'), color='red')` before doing `plt.show()`, to draw the box in red. (Also note, you can get a list of all the text objects on the active plot by calling `pqol.get_texts()`, and you can get the legend object by calling `pqol.get_legend()`.)
-
+- Mainly for debugging purposes: you can see the calculated "overlap" shown on top of the plot by doing `pqol.imshow_overplot(pqol.total_overlap())`.
 
 
 
