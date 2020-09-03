@@ -12,7 +12,9 @@ import QOL.plots as pqol
 ```  
 
 ## ANNOTATION, KNOWN ISSUES:
-- These functions to not play well when the default scale is adjusted, e.g. via `plt.yscale('log')`. I want to fix this but first need to figure out the names of / how to access the backend parameters in matplotlib for `yscale` and `xscale`. If you know how to do this or know a line of code I can use to ask the active figure for the scale or other relevant info, please let me know (at sevans7@bu.edu) and I can try to fix this! (E.g. I am looking for something like: `plt.gcf()._yscale` but that is not the correct name for it....)
+- These functions to not play well when the default scale is adjusted, e.g. via `plt.yscale('log')`.  
+  - **Workaround:** perform scale function on data instead of plot scale, e.g. `plt.plot(np.log10(yy))` instead of `plt.plot(yy)` to have a logarithmic "scale".  
+  - **Resource required to fix issue:** knowledge of how to access parameters related to the active plot's scale. (E.g. I am looking for something like: `plt.gcf()._yscale` but that is not the correct name for it....) If you know how to help, please let me know at sevans7@bu.edu.  
 
 
 
