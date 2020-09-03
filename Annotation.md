@@ -11,7 +11,7 @@ import numpy as np
 import QOL.plots as pqol
 ```  
 
-## ANNOTATION, KNOWN ISSUES:
+### Known Issues with Annotation:
 - These functions to not play well when the default scale is adjusted, e.g. via `plt.yscale('log')`.  
   - **Workaround:** perform scale function on data instead of plot scale, e.g. `plt.plot(np.log10(yy))` instead of `plt.plot(yy)` to have a logarithmic "scale".  
   - **Resource required to fix issue:** knowledge of how to access parameters related to the active plot's scale. (E.g. I am looking for something like: `plt.gcf()._yscale` but that is not the correct name for it....) If you know how to help, please let me know at sevans7@bu.edu.  
