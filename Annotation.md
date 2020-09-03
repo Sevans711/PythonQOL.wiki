@@ -9,9 +9,10 @@ Before running any of the following examples, make sure to do:
 import matplotlib.pyplot as plt
 import numpy as np
 import QOL.plots as pqol
-```
+```  
 
-
+## ANNOTATION, KNOWN ISSUES:
+- These functions to not play well when the default scale is adjusted, e.g. via `plt.yscale('log')`. I want to fix this but first need to figure out the names of / how to access the backend parameters in matplotlib for `yscale` and `xscale`. If you know how to do this or know a line of code I can use to ask the active figure for the scale or other relevant info, please let me know (at sevans7@bu.edu) and I can try to fix this! (E.g. I am looking for something like: `plt.gcf()._yscale` but that is not the correct name for it....)
 
 
 
